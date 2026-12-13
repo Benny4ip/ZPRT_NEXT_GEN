@@ -44,6 +44,21 @@ public class PresetArgumentBuilderTests
     }
 
     [Fact]
+    public void Build_ResolvesLuaAndYoutubeWsDefaults()
+    {
+        var preset = Preset(
+            "{{YoutubeWSOptions}} --lua-init=@\"{{LUA}}blobs.lua\" {{YoutubeWSProfile}}");
+
+        var result = PresetArgumentBuilder.Build(preset, @"C:\Engine", GameFilterMode.Disabled);
+
+        Assert.Contains(@"C:\Engine\lua\blobs.lua", result);
+        Assert.Contains("--wf-tcp-empty=1", result);
+        Assert.Contains("--name=GooglevideoWS", result);
+        Assert.Contains("--lua-desync=multidisorder:pos=1,midsld-1:ip_id=zero", result);
+        Assert.DoesNotContain("{{", result);
+    }
+
+    [Fact]
     public void Build_EmptyArguments_ThrowsInvalidOperationException()
     {
         var preset = Preset("");

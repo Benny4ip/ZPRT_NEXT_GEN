@@ -57,13 +57,16 @@ jobs:
         shell: pwsh
         run: |
           Expand-Archive -Path engine.zip -DestinationPath engine-src -Force
-          $winws = Get-ChildItem -Path engine-src -Recurse -Filter winws.exe | Select-Object -First 1
-          if (-not $winws) { throw 'bin\winws.exe не найден в engine.zip' }
+          $winws = Get-ChildItem -Path engine-src -Recurse -Filter winws2.exe | Select-Object -First 1
+          if (-not $winws) {
+            $winws = Get-ChildItem -Path engine-src -Recurse -Filter winws.exe | Select-Object -First 1
+          }
+          if (-not $winws) { throw 'bin\winws2.exe не найден в engine.zip' }
           $engineRoot = $winws.Directory.Parent.FullName
           $actualWinws = (Get-FileHash $winws.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
           $expectedWinws = '${{ steps.lock.outputs.winws }}'
           if ($actualWinws -ne $expectedWinws) {
-            throw "SHA256 winws.exe mismatch: expected $expectedWinws, got $actualWinws"
+            throw "SHA256 winws2.exe mismatch: expected $expectedWinws, got $actualWinws"
           }
           New-Item -ItemType Directory -Path engine -Force | Out-Null
           Copy-Item -Path (Join-Path $engineRoot '*') -Destination engine -Recurse -Force

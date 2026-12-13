@@ -43,7 +43,8 @@ public class EngineUpdaterTests
         var root = Directory.CreateDirectory(dir);
         Directory.CreateDirectory(Path.Combine(root.FullName, "bin"));
         Directory.CreateDirectory(Path.Combine(root.FullName, "lists"));
-        File.WriteAllText(Path.Combine(root.FullName, "bin", "winws.exe"), "old-winws");
+        Directory.CreateDirectory(Path.Combine(root.FullName, "lua"));
+        File.WriteAllText(Path.Combine(root.FullName, "bin", "winws2.exe"), "old-winws");
         File.WriteAllText(Path.Combine(root.FullName, "bin", "WinDivert.dll"), "dll");
         File.WriteAllText(Path.Combine(root.FullName, "bin", "WinDivert64.sys"), "sys");
         File.WriteAllText(Path.Combine(root.FullName, "lists", "list-general.txt"), "list");
@@ -66,10 +67,11 @@ public class EngineUpdaterTests
         {
             foreach (var (name, content) in new[]
                      {
-                         ("bin/winws.exe", "new-winws"),
+                         ("bin/winws2.exe", "new-winws"),
                          ("bin/WinDivert.dll", "dll"),
                          ("bin/WinDivert64.sys", "sys"),
                          ("lists/list-general.txt", "list"),
+                         ("lua/blobs.lua", "lua"),
                          ("general-alt5.bat", MakeBat("general-alt5", "--wf-tcp=443")),
                      })
             {
@@ -97,8 +99,8 @@ public class EngineUpdaterTests
         Assert.Equal("1.0.0", result.OldVersion);
         Assert.Equal("1.10.4", result.NewVersion);
         Assert.True(stopped);
-        Assert.True(File.Exists(Path.Combine(engineRoot.FullName, "bin", "winws.exe")));
-        var newExe = File.ReadAllText(Path.Combine(engineRoot.FullName, "bin", "winws.exe"));
+        Assert.True(File.Exists(Path.Combine(engineRoot.FullName, "bin", "winws2.exe")));
+        var newExe = File.ReadAllText(Path.Combine(engineRoot.FullName, "bin", "winws2.exe"));
         Assert.Equal("new-winws", newExe);
         Assert.False(Directory.GetDirectories(engineRoot.Parent!.FullName, "engine.backup.*").Any(),
             "после успешного обновления бэкап удалён");
@@ -139,8 +141,8 @@ public class EngineUpdaterTests
             sut.UpdateAsync(release, engineRoot.FullName, presetsPath,
                 () => Task.CompletedTask, null, CancellationToken.None));
 
-        Assert.True(File.Exists(Path.Combine(engineRoot.FullName, "bin", "winws.exe")));
-        Assert.Equal("old-winws", File.ReadAllText(Path.Combine(engineRoot.FullName, "bin", "winws.exe")));
+        Assert.True(File.Exists(Path.Combine(engineRoot.FullName, "bin", "winws2.exe")));
+        Assert.Equal("old-winws", File.ReadAllText(Path.Combine(engineRoot.FullName, "bin", "winws2.exe")));
         Assert.False(Directory.GetDirectories(engineRoot.Parent!.FullName, "engine.backup.*").Any());
     }
 
@@ -159,10 +161,11 @@ public class EngineUpdaterTests
         {
             foreach (var (name, content) in new[]
                      {
-                         ("bin/winws.exe", "new-winws"),
+                         ("bin/winws2.exe", "new-winws"),
                          ("bin/WinDivert.dll", "dll"),
                          ("bin/WinDivert64.sys", "sys"),
                          ("lists/list-general.txt", "list"),
+                         ("lua/blobs.lua", "lua"),
                          ("new-marker.txt", "new"),
                      })
             {
@@ -185,7 +188,7 @@ public class EngineUpdaterTests
             sut.UpdateAsync(release, engineRoot.FullName + Path.DirectorySeparatorChar, presetsPath,
                 () => Task.CompletedTask, null, CancellationToken.None));
 
-        Assert.Equal("old-winws", File.ReadAllText(Path.Combine(engineRoot.FullName, "bin", "winws.exe")));
+        Assert.Equal("old-winws", File.ReadAllText(Path.Combine(engineRoot.FullName, "bin", "winws2.exe")));
         Assert.True(File.Exists(Path.Combine(engineRoot.FullName, "old-marker.txt")));
         Assert.False(File.Exists(Path.Combine(engineRoot.FullName, "new-marker.txt")),
             "после отката не должно оставаться файлов нового движка");

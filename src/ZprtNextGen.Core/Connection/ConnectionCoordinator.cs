@@ -523,7 +523,7 @@ public sealed class ConnectionCoordinator
             return null;
 
         var bin = Path.Combine(_engineRoot, "bin");
-        var executable = Path.Combine(bin, "winws.exe");
+        var executable = EnginePaths.GetWinwsExecutablePath(_engineRoot);
 
         for (var attempt = 0; attempt < Math.Max(1, attempts); attempt++)
         {

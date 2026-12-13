@@ -16,7 +16,8 @@ public class EngineLocatorTests
     {
         Directory.CreateDirectory(Path.Combine(root, "bin"));
         Directory.CreateDirectory(Path.Combine(root, "lists"));
-        File.WriteAllText(Path.Combine(root, "bin", "winws.exe"), "stub");
+        Directory.CreateDirectory(Path.Combine(root, "lua"));
+        File.WriteAllText(Path.Combine(root, "bin", "winws2.exe"), "stub");
         File.WriteAllText(Path.Combine(root, "bin", "WinDivert.dll"), "stub");
         File.WriteAllText(Path.Combine(root, "bin", "WinDivert64.sys"), "stub");
         File.WriteAllText(Path.Combine(root, "lists", "list-general.txt"), "stub");
@@ -77,7 +78,7 @@ public class EngineLocatorTests
 
         Assert.False(result.IsValid);
         Assert.Null(result.EngineRoot);
-        Assert.Contains(@"bin\winws.exe", result.MissingFiles, StringComparer.OrdinalIgnoreCase);
+        Assert.Contains(@"bin\winws2.exe", result.MissingFiles, StringComparer.OrdinalIgnoreCase);
     }
 
     [Fact]

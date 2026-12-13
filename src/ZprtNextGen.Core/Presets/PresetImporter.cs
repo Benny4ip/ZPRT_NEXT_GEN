@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using ZprtNextGen.Core.Engine;
 
 namespace ZprtNextGen.Core.Presets;
 
@@ -20,12 +21,12 @@ public static class PresetImporter
 
         var root = Path.GetFullPath(engineRoot);
 
-        var winwsPath = Path.Combine(root, "bin", "winws.exe");
+        var winwsPath = EnginePaths.GetWinwsExecutablePath(root);
         var listPath = Path.Combine(root, "lists", "list-general.txt");
         var missing = new List<string>();
         if (!File.Exists(winwsPath))
         {
-            missing.Add($"bin\\winws.exe ({winwsPath})");
+            missing.Add($"bin\\winws2.exe ({winwsPath})");
         }
         if (!File.Exists(listPath))
         {

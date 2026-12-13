@@ -1,4 +1,5 @@
 using ZprtNextGen.Core.Diagnostics;
+using ZprtNextGen.Core.Engine;
 using ZprtNextGen.Core.Process;
 
 namespace ZprtNextGen.Core.Presets;
@@ -121,7 +122,7 @@ public sealed class PresetTester : IPresetTester
                 }
 
                 var arguments = PresetArgumentBuilder.Build(preset, engineRoot, filter);
-                await _engine.StartAsync(Path.Combine(bin, "winws.exe"), arguments, bin, ct);
+                await _engine.StartAsync(EnginePaths.GetWinwsExecutablePath(engineRoot), arguments, bin, ct);
 
                 await WaitForEngineRunningAsync(ct);
 

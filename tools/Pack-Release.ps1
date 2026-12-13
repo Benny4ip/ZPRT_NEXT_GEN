@@ -83,8 +83,9 @@ $publishDir = Resolve-RepoPath $PublishDir
 $outputZip = Resolve-RepoPath $OutputZip
 $staging = Join-Path ([System.IO.Path]::GetTempPath()) ('zprt_staging_' + [Guid]::NewGuid().ToString('N'))
 
-$engineExe = Join-Path $engineDir 'bin\winws.exe'
-Require-File $engineExe 'bin\winws.exe в -EngineDir'
+$engineExe = Join-Path $engineDir 'bin\winws2.exe'
+Require-File $engineExe 'bin\winws2.exe в -EngineDir'
+Require-Dir (Join-Path $engineDir 'lua') 'lua в -EngineDir'
 
 Require-Dir $publishDir 'директория публикации (-PublishDir)'
 Require-File (Join-Path $publishDir 'ZprtNextGen.exe') 'ZprtNextGen.exe в -PublishDir'
@@ -121,7 +122,7 @@ Copy-Item -Path (Join-Path $publishDir '*') -Destination $staging -Recurse -Forc
 # 4. Копировать движок (bin, lists, utils, если есть)
 # ---------------------------------------------------------------------------
 $engineStaging = Join-Path $staging 'engine'
-foreach ($sub in @('bin', 'lists', 'utils'))
+foreach ($sub in @('bin', 'lists', 'utils', 'lua'))
 {
     Copy-Contents -src (Join-Path $engineDir $sub) -dest (Join-Path $engineStaging $sub)
 }
@@ -180,7 +181,7 @@ if ($Sign)
 $requiredInStaging = @(
     (Join-Path $staging 'ZprtNextGen.exe'),
     (Join-Path $staging 'presets\presets.json'),
-    (Join-Path $staging 'engine\bin\winws.exe'),
+    (Join-Path $staging 'engine\bin\winws2.exe'),
     (Join-Path $staging 'assets\icon.ico'),
     (Join-Path $staging 'LICENSE'),
     (Join-Path $staging 'THIRD-PARTY-NOTICES.md'),

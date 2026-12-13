@@ -503,7 +503,7 @@
                             Style="{StaticResource SmallButton}" Margin="10,0,0,0" MinWidth="90" />
                   </Grid>
                   <TextBlock Text="{Binding EngineStatusText}" Style="{StaticResource Muted}" Margin="0,0,0,4" />
-                  <TextBlock Text="Укажи папку движка zapret (внутри должны быть bin\winws.exe и lists)."
+                  <TextBlock Text="Укажи папку движка zapret (внутри должны быть bin\winws2.exe, lua и lists)."
                              Style="{StaticResource Muted}" Margin="0,0,0,10" TextWrapping="Wrap" />
                 </StackPanel>
 

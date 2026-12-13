@@ -68,4 +68,18 @@ public class BatPresetParserTests
         Assert.DoesNotContain("%bin%", result, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("%lists%", result, StringComparison.OrdinalIgnoreCase);
     }
+
+    [Fact]
+    public void Parse_Winws2AndYoutubePlaceholders_AreResolved()
+    {
+        var batText =
+            "start \"zapret\" /min \"%BIN%winws2.exe\" %YoutubeWSOptions% --lua-init=@\"%LUA%blobs.lua\" %YoutubeWSProfile%";
+
+        var result = BatPresetParser.ParseArguments(batText, "general");
+
+        Assert.Contains("{{YoutubeWSOptions}}", result);
+        Assert.Contains("{{YoutubeWSProfile}}", result);
+        Assert.Contains("{{LUA}}blobs.lua", result);
+        Assert.DoesNotContain("%YoutubeWS", result, StringComparison.OrdinalIgnoreCase);
+    }
 }

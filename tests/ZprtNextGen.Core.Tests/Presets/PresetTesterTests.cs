@@ -30,7 +30,7 @@ public class PresetTesterTests
         Assert.Equal(2, connectivity.CheckCalls);
         Assert.Equal(EngineStatus.Stopped, engine.Status);
         Assert.Equal(2, engine.Starts.Count);
-        Assert.Equal(Path.Combine(@"C:\E", "bin", "winws.exe"), engine.Starts[0].ExecutablePath);
+        Assert.Equal(Path.Combine(@"C:\E", "bin", "winws2.exe"), engine.Starts[0].ExecutablePath);
         Assert.Equal(Path.Combine(@"C:\E", "bin"), engine.Starts[0].WorkingDirectory);
     }
 

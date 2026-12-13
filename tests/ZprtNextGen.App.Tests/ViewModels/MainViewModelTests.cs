@@ -94,7 +94,7 @@ public class MainViewModelTests
     [Fact]
     public void Initialize_InvalidEngine_CanStartFalse()
     {
-        var engine = new EngineValidation(false, null, new[] { @"bin\winws.exe", @"bin\WinDivert.dll" });
+        var engine = new EngineValidation(false, null, new[] { @"bin\winws2.exe", @"bin\WinDivert.dll" });
         var (vm, _, _, _, _, _) = CreateVm(BuildDependencies(engine: engine));
 
         vm.InitializeAsync().GetAwaiter().GetResult();
@@ -121,7 +121,7 @@ public class MainViewModelTests
     public void ChangeEnginePath_Invalid_KeepsCurrentEngine()
     {
         var (vm, store, _, _, _, _) = CreateVm(BuildDependencies(
-            locateEngine: _ => new EngineValidation(false, null, new[] { @"bin\winws.exe" })));
+            locateEngine: _ => new EngineValidation(false, null, new[] { @"bin\winws2.exe" })));
 
         var beforePath = vm.EnginePath;
         var beforeCanStart = vm.CanStart;
@@ -146,7 +146,7 @@ public class MainViewModelTests
 
         Assert.Single(engineProcess.Starts);
         var start = engineProcess.Starts[0];
-        Assert.Equal(@"C:\E\bin\winws.exe", start.ExecutablePath);
+        Assert.Equal(@"C:\E\bin\winws2.exe", start.ExecutablePath);
         Assert.Contains("--wf-tcp=80,1024-65535", start.Arguments);
         Assert.Equal(@"C:\E\bin", start.WorkingDirectory);
         Assert.Equal(1, connectivity.CheckCalls);
@@ -294,7 +294,7 @@ public class MainViewModelTests
 
         Assert.Equal(1, engineProcessFake.KillForeignCalls);
         var start = Assert.Single(engineProcessFake.Starts);
-        Assert.EndsWith("winws.exe", start.ExecutablePath, StringComparison.OrdinalIgnoreCase);
+        Assert.EndsWith("winws2.exe", start.ExecutablePath, StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]

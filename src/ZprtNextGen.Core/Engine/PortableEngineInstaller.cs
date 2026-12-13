@@ -142,10 +142,19 @@ public sealed class PortableEngineInstaller
         PresetsRelative,
     ];
 
-    private static List<string> MissingFiles(string root) =>
-        RequiredFiles
+    private static List<string> MissingFiles(string root)
+    {
+        var missing = RequiredFiles
             .Where(relative => !File.Exists(Path.Combine(root, relative)))
             .ToList();
+        foreach (var dir in EngineLocator.RequiredDirectories)
+        {
+            if (!Directory.Exists(Path.Combine(root, dir)))
+                missing.Add(dir + Path.DirectorySeparatorChar);
+        }
+
+        return missing;
+    }
 
     private static bool IsReady(string root) =>
         File.Exists(Path.Combine(root, ReadyMarker)) && MissingFiles(root).Count == 0;

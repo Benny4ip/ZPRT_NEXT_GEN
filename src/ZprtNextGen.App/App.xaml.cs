@@ -512,7 +512,7 @@ public partial class App : Application
         {
             var installer = new PortableEngineInstaller(embeddedEngine, version, cacheRoot, logger);
             var result = installer.InstallAsync(CancellationToken.None).GetAwaiter().GetResult();
-            var winws = result is null ? null : Path.Combine(result.EngineRoot, "bin", "winws.exe");
+            var winws = result is null ? null : EnginePaths.GetWinwsExecutablePath(result.EngineRoot);
             ok = winws is not null && File.Exists(winws)
                 && File.Exists(Path.Combine(result!.EngineRoot, "presets", "presets.json"));
 

@@ -58,7 +58,7 @@ function Test-EngineRoot([string] $dir)
     }
 
     $required = @(
-        (Join-Path $dir 'bin\winws.exe'),
+        (Join-Path $dir 'bin\winws2.exe'),
         (Join-Path $dir 'bin\WinDivert.dll'),
         (Join-Path $dir 'bin\WinDivert64.sys'),
         (Join-Path $dir 'lists\list-general.txt')
@@ -70,6 +70,11 @@ function Test-EngineRoot([string] $dir)
         {
             return $false
         }
+    }
+
+    if (-not (Test-Path -Path (Join-Path $dir 'lua') -PathType Container))
+    {
+        return $false
     }
 
     return $true
@@ -99,7 +104,7 @@ if (-not [string]::IsNullOrWhiteSpace($EnginePath))
 
     if (-not (Test-EngineRoot $candidate))
     {
-        throw "Указанный в -EnginePath путь не содержит полный валидный движок (bin\winws.exe, WinDivert, lists\list-general.txt): $EnginePath"
+        throw "Указанный в -EnginePath путь не содержит полный валидный движок (bin\winws2.exe, lua, WinDivert, lists\list-general.txt): $EnginePath"
     }
     $engineDir = $candidate
 }
@@ -161,7 +166,7 @@ if (-not (Test-Path -Path $engineLockPath -PathType Leaf))
     throw "Не найден tools\engine-lock.json — зафиксируйте версию движка и SHA256."
 }
 $engineLock = Get-Content -Path $engineLockPath -Raw -Encoding UTF8 | ConvertFrom-Json
-$winwsPath = Join-Path $engineDir 'bin\winws.exe'
+$winwsPath = Join-Path $engineDir 'bin\winws2.exe'
 $actualWinws = (Get-FileHash -Path $winwsPath -Algorithm SHA256).Hash.ToLowerInvariant()
 $expectedWinws = [string]$engineLock.winwsSha256
 if ([string]::IsNullOrWhiteSpace($expectedWinws))
@@ -171,7 +176,7 @@ if ([string]::IsNullOrWhiteSpace($expectedWinws))
 $expectedWinws = $expectedWinws.ToLowerInvariant()
 if ($actualWinws -ne $expectedWinws)
 {
-    throw ("SHA256 bin\winws.exe не совпал с engine-lock.json (tag={0}): ожидалось {1}, получено {2}. См. docs/ENGINE_LOCK.md" -f $engineLock.tag, $expectedWinws, $actualWinws)
+    throw ("SHA256 bin\winws2.exe не совпал с engine-lock.json (tag={0}): ожидалось {1}, получено {2}. См. docs/ENGINE_LOCK.md" -f $engineLock.tag, $expectedWinws, $actualWinws)
 }
 Write-Host ("engine-lock OK: Flowseal {0}, winws SHA256={1}" -f $engineLock.tag, $actualWinws)
 
@@ -219,7 +224,7 @@ New-Item -Path $engineStaging -ItemType Directory -Force | Out-Null
 try
 {
     # Копируем bin, lists, utils (если есть)
-    foreach ($sub in @('bin', 'lists', 'utils'))
+    foreach ($sub in @('bin', 'lists', 'utils', 'lua'))
     {
         $srcSub = Join-Path $engineDir $sub
         if (Test-Path -Path $srcSub -PathType Container)

@@ -339,7 +339,7 @@ public class ConnectionCoordinatorTests
     {
         var harness = new Harness
         {
-            EngineValidation = new EngineValidation(false, null, [@"bin\winws.exe"]),
+            EngineValidation = new EngineValidation(false, null, [@"bin\winws2.exe"]),
         };
         var sut = await InitializedAsync(harness);
 

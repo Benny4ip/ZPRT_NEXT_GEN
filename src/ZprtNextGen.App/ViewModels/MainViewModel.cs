@@ -465,7 +465,7 @@ public partial class MainViewModel : INotifyPropertyChanged
             var arguments = PresetArgumentBuilder.Build(preset, root, _settings.GameFilter);
             var binDirectory = Path.Combine(root, "bin");
             var startTask = _engineProcess.StartAsync(
-                Path.Combine(binDirectory, "winws.exe"),
+                EnginePaths.GetWinwsExecutablePath(root),
                 arguments,
                 binDirectory,
                 CancellationToken.None);

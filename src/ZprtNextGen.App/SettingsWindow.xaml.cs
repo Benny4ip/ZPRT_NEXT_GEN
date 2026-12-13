@@ -57,7 +57,7 @@ public partial class SettingsWindow : Window
     {
         var dialog = new System.Windows.Forms.FolderBrowserDialog
         {
-            Description = "Выбери папку движка (внутри должны быть bin\\winws.exe и lists)",
+            Description = "Выбери папку движка (внутри должны быть bin\\winws2.exe, lua и lists)",
             UseDescriptionForTitle = true,
         };
 

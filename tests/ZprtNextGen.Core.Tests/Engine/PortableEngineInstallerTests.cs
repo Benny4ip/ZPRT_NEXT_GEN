@@ -29,10 +29,11 @@ public class PortableEngineInstallerTests
     }
 
     private static byte[] ValidZip() => CreateZip(
-        @"bin\winws.exe",
+        @"bin\winws2.exe",
         @"bin\WinDivert.dll",
         @"bin\WinDivert64.sys",
         @"lists\list-general.txt",
+        @"lua\blobs.lua",
         @"presets\presets.json");
 
     [Fact]
@@ -54,7 +55,7 @@ public class PortableEngineInstallerTests
 
         Assert.NotNull(result);
         Assert.True(result!.Installed);
-        Assert.True(File.Exists(Path.Combine(result.EngineRoot, "bin", "winws.exe")));
+        Assert.True(File.Exists(Path.Combine(result.EngineRoot, "bin", "winws2.exe")));
         Assert.True(File.Exists(Path.Combine(result.EngineRoot, "lists", "list-general.txt")));
         Assert.True(File.Exists(Path.Combine(result.EngineRoot, "presets", "presets.json")));
         Assert.True(File.Exists(Path.Combine(result.EngineRoot, ".ready")));
@@ -100,7 +101,7 @@ public class PortableEngineInstallerTests
     public async Task InstallAsync_MissingRequiredFile_ThrowsAndDoesNotMarkReady()
     {
         var cacheRoot = NewRoot();
-        var zip = CreateZip(@"bin\winws.exe", @"lists\list-general.txt");
+        var zip = CreateZip(@"bin\winws2.exe", @"lists\list-general.txt");
         var installer = new PortableEngineInstaller(zip, "1.0.0", cacheRoot);
 
         await Assert.ThrowsAsync<InvalidDataException>(
@@ -129,8 +130,8 @@ public class PortableEngineInstallerTests
             .InstallAsync(CancellationToken.None);
 
         var otherZip = CreateZip(
-            @"bin\winws.exe", @"bin\WinDivert.dll", @"bin\WinDivert64.sys",
-            @"lists\list-general.txt", @"presets\presets.json", "extra.txt");
+            @"bin\winws2.exe", @"bin\WinDivert.dll", @"bin\WinDivert64.sys",
+            @"lists\list-general.txt", @"lua\blobs.lua", @"presets\presets.json", "extra.txt");
         var second = await new PortableEngineInstaller(otherZip, "1.0.0", cacheRoot)
             .InstallAsync(CancellationToken.None);
 

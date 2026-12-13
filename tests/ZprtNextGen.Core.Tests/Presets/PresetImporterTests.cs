@@ -99,7 +99,7 @@ public class PresetImporterTests
         try
         {
             var ex = Assert.Throws<InvalidDataException>(() => PresetImporter.Import(emptyDir));
-            Assert.Contains("winws.exe", ex.Message);
+            Assert.Contains("winws2.exe", ex.Message);
         }
         finally
         {
@@ -133,7 +133,7 @@ public class PresetImporterTests
         var engineRoot = Path.Combine(Path.GetTempPath(), $"zprt-engine-{Guid.NewGuid():N}");
         Directory.CreateDirectory(Path.Combine(engineRoot, "bin"));
         Directory.CreateDirectory(Path.Combine(engineRoot, "lists"));
-        File.WriteAllText(Path.Combine(engineRoot, "bin", "winws.exe"), string.Empty);
+        File.WriteAllText(Path.Combine(engineRoot, "bin", "winws2.exe"), string.Empty);
         File.WriteAllText(Path.Combine(engineRoot, "lists", "list-general.txt"), string.Empty);
         File.WriteAllText(Path.Combine(engineRoot, "service.bat"), "@echo off");
         try
@@ -152,7 +152,7 @@ public class PresetImporterTests
         var engineRoot = Path.Combine(Path.GetTempPath(), $"zprt-engine-{Guid.NewGuid():N}");
         Directory.CreateDirectory(Path.Combine(engineRoot, "bin"));
         Directory.CreateDirectory(Path.Combine(engineRoot, "lists"));
-        File.WriteAllText(Path.Combine(engineRoot, "bin", "winws.exe"), string.Empty);
+        File.WriteAllText(Path.Combine(engineRoot, "bin", "winws2.exe"), string.Empty);
         File.WriteAllText(Path.Combine(engineRoot, "lists", "list-general.txt"), string.Empty);
 
         foreach (var bat in Directory.GetFiles(batsDir, "*.bat"))

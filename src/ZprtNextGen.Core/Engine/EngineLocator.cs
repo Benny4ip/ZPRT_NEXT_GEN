@@ -3,18 +3,21 @@ namespace ZprtNextGen.Core.Engine;
 using System.IO;
 
 /// <summary>
-/// Поиск и валидация директории с движком zapret (winws.exe и сопровождающие файлы).
+/// Поиск и валидация директории с движком zapret (winws2.exe и сопровождающие файлы).
 /// </summary>
 public static class EngineLocator
 {
     /// <summary>Обязательные файлы движка, относительно корня директории движка.</summary>
     public static IReadOnlyList<string> RequiredFiles { get; } = new[]
     {
-        @"bin\winws.exe",
+        EnginePaths.Winws2ExecutableRelative,
         @"bin\WinDivert.dll",
         @"bin\WinDivert64.sys",
         @"lists\list-general.txt"
     };
+
+    /// <summary>Обязательные каталоги движка (zapret 2.0 — папка lua).</summary>
+    public static IReadOnlyList<string> RequiredDirectories { get; } = [@"lua"];
 
     /// <summary>
     /// Ищет валидную директорию движка среди кандидатов в порядке приоритета:
@@ -63,18 +66,29 @@ public static class EngineLocator
 
         foreach (var candidate in unique)
         {
-            var missing = RequiredFiles
-                .Where(file => !File.Exists(Path.Combine(candidate, file)))
-                .ToList();
+            var missing = CollectMissing(candidate);
 
             if (missing.Count == 0)
                 return new EngineValidation(true, candidate, []);
         }
 
-        var missingAgainstFirst = RequiredFiles
-            .Where(file => !File.Exists(Path.Combine(firstCandidate, file)))
-            .ToList();
+        var missingAgainstFirst = CollectMissing(firstCandidate);
 
         return new EngineValidation(false, null, missingAgainstFirst);
+    }
+
+    private static List<string> CollectMissing(string engineRoot)
+    {
+        var missing = RequiredFiles
+            .Where(file => !File.Exists(Path.Combine(engineRoot, file)))
+            .ToList();
+
+        foreach (var dir in RequiredDirectories)
+        {
+            if (!Directory.Exists(Path.Combine(engineRoot, dir)))
+                missing.Add(dir + Path.DirectorySeparatorChar);
+        }
+
+        return missing;
     }
 }

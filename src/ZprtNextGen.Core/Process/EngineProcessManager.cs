@@ -3,6 +3,7 @@ namespace ZprtNextGen.Core.Process;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Text;
+using ZprtNextGen.Core.Engine;
 
 /// <summary>Аргументы события изменения статуса управляемого процесса движка.</summary>
 public class EngineStatusChangedEventArgs : EventArgs
@@ -61,16 +62,18 @@ public interface IEngineProcessManager : IDisposable
 
 public class EngineProcessManager : IEngineProcessManager
 {
-    private readonly string _engineProcessName;
+    private readonly string[] _engineProcessNames;
     private readonly object _sync = new();
 
     private Process? _process;
     private EngineStatus _status = EngineStatus.Stopped;
     private int? _ownedProcessId;
 
-    public EngineProcessManager(string engineProcessName = "winws")
+    public EngineProcessManager(string? engineProcessName = null)
     {
-        _engineProcessName = string.IsNullOrEmpty(engineProcessName) ? "winws" : engineProcessName;
+        _engineProcessNames = string.IsNullOrEmpty(engineProcessName)
+            ? EnginePaths.EngineProcessNames.ToArray()
+            : [engineProcessName];
     }
 
     public EngineStatus Status
@@ -284,20 +287,23 @@ public class EngineProcessManager : IEngineProcessManager
             ownedId = _ownedProcessId;
         }
 
-        foreach (var process in Process.GetProcessesByName(_engineProcessName))
+        foreach (var name in _engineProcessNames)
         {
-            try
+            foreach (var process in Process.GetProcessesByName(name))
             {
-                if (!ownedId.HasValue || process.Id != ownedId.Value)
-                    return true;
-            }
-            catch
-            {
-                // Процесс недоступен для текущего пользователя — игнорируем.
-            }
-            finally
-            {
-                process.Dispose();
+                try
+                {
+                    if (!ownedId.HasValue || process.Id != ownedId.Value)
+                        return true;
+                }
+                catch
+                {
+                    // Процесс недоступен для текущего пользователя — игнорируем.
+                }
+                finally
+                {
+                    process.Dispose();
+                }
             }
         }
 
@@ -309,7 +315,8 @@ public class EngineProcessManager : IEngineProcessManager
         Process[] foreign;
         lock (_sync)
         {
-            foreign = Process.GetProcessesByName(_engineProcessName)
+            foreign = _engineProcessNames
+                .SelectMany(Process.GetProcessesByName)
                 .Where(p => !_ownedProcessId.HasValue || p.Id != _ownedProcessId.Value)
                 .ToArray();
         }

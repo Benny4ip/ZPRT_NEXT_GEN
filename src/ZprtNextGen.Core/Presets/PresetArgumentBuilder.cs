@@ -10,8 +10,21 @@ public static class PresetArgumentBuilder
 {
     private const string BinToken = "{{BIN}}";
     private const string ListsToken = "{{LISTS}}";
+    private const string LuaToken = "{{LUA}}";
+    private const string YoutubeWsOptionsToken = "{{YoutubeWSOptions}}";
+    private const string YoutubeWsProfileToken = "{{YoutubeWSProfile}}";
     private const string GameFilterTcpToken = "{{GameFilterTCP}}";
     private const string GameFilterUdpToken = "{{GameFilterUDP}}";
+
+    /// <summary>Значения по умолчанию как в service.bat при включённом YouTube WS (mode=ws-disorder).</summary>
+    private const string DefaultYoutubeWsOptions =
+        "--wf-tcp-empty=1 --ipcache-hostname=1 --lua-init=@\"{{LUA}}wssize-compensate.lua\" --lua-init=@\"{{LUA}}wssize-retry.lua\"";
+
+    private const string DefaultYoutubeWsProfile =
+        "--name=GooglevideoWS --filter-tcp=443 --hostlist-domains=googlevideo.com --payload=all " +
+        "--in-range=-s1 --lua-desync=wssize_first_retry --lua-desync=wssize_compensate --in-range=x " +
+        "--lua-desync=wssize:wsize=1:scale=1 --payload=tls_client_hello " +
+        "--lua-desync=multidisorder:pos=1,midsld-1:ip_id=zero --new";
 
     /// <summary>
     /// Разрешает плейсхолдеры в аргументах пресета относительно корня движка и выбранного режима фильтра.
@@ -35,6 +48,7 @@ public static class PresetArgumentBuilder
         var root = Path.GetFullPath(engineRoot);
         var bin = Path.Combine(root, "bin") + Path.DirectorySeparatorChar;
         var lists = Path.Combine(root, "lists") + Path.DirectorySeparatorChar;
+        var lua = Path.Combine(root, "lua") + Path.DirectorySeparatorChar;
 
         var (tcp, udp) = mode switch
         {
@@ -45,9 +59,15 @@ public static class PresetArgumentBuilder
             _ => throw new InvalidOperationException($"Неизвестный режим игрового фильтра: {mode}"),
         };
 
+        var youtubeWsOptions = DefaultYoutubeWsOptions.Replace(LuaToken, lua, StringComparison.Ordinal);
+        var youtubeWsProfile = DefaultYoutubeWsProfile;
+
         var result = preset.Arguments
             .Replace(BinToken, bin, StringComparison.Ordinal)
             .Replace(ListsToken, lists, StringComparison.Ordinal)
+            .Replace(LuaToken, lua, StringComparison.Ordinal)
+            .Replace(YoutubeWsOptionsToken, youtubeWsOptions, StringComparison.Ordinal)
+            .Replace(YoutubeWsProfileToken, youtubeWsProfile, StringComparison.Ordinal)
             .Replace(GameFilterTcpToken, tcp, StringComparison.Ordinal)
             .Replace(GameFilterUdpToken, udp, StringComparison.Ordinal);
 

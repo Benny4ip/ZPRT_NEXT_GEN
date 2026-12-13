@@ -72,15 +72,16 @@ public sealed class EngineUpdater : IEngineUpdater
             {
                 ZipFile.ExtractToDirectory(tempZip, tempExtract);
 
-                var winws = Directory.GetFiles(tempExtract, "winws.exe", SearchOption.AllDirectories)
-                    .FirstOrDefault()
-                    ?? throw new InvalidDataException("В архиве движка не найден bin\\winws.exe.");
+                var winws = EnginePaths.FindWinwsExecutableInTree(tempExtract);
                 var newEngineRoot = Path.GetDirectoryName(Path.GetDirectoryName(winws));
                 if (string.IsNullOrEmpty(newEngineRoot))
                     throw new InvalidDataException("Невозможно определить корень движка в архиве.");
 
                 var missing = EngineLocator.RequiredFiles
-                    .Where(file => !File.Exists(Path.Combine(newEngineRoot, file))).ToList();
+                    .Where(file => !File.Exists(Path.Combine(newEngineRoot, file)))
+                    .Concat(EngineLocator.RequiredDirectories
+                        .Where(dir => !Directory.Exists(Path.Combine(newEngineRoot, dir))))
+                    .ToList();
                 if (missing.Count > 0)
                     throw new InvalidDataException(
                         "Архив движка неполный. Не найдены: " + string.Join(", ", missing));

@@ -4,7 +4,7 @@ namespace ZprtNextGen.Core.Presets;
 
 public static class BatPresetParser
 {
-    private const string StartLineRegex = @"^\s*start\s+""[^""]*""\s+/min\s+""[^""]*winws\.exe""\s+(.*)$";
+    private const string StartLineRegex = @"^\s*start\s+""[^""]*""\s+/min\s+""[^""]*winws2?\.exe""\s+(.*)$";
     private const string UnresolvedVariableRegex = @"%[A-Za-z_][A-Za-z0-9_]*%";
     private const string EscapeRegex = @"\^(.)";
 
@@ -48,6 +48,9 @@ public static class BatPresetParser
             arguments = arguments
                 .Replace("%BIN%", "{{BIN}}", StringComparison.OrdinalIgnoreCase)
                 .Replace("%LISTS%", "{{LISTS}}", StringComparison.OrdinalIgnoreCase)
+                .Replace("%LUA%", "{{LUA}}", StringComparison.OrdinalIgnoreCase)
+                .Replace("%YoutubeWSOptions%", "{{YoutubeWSOptions}}", StringComparison.OrdinalIgnoreCase)
+                .Replace("%YoutubeWSProfile%", "{{YoutubeWSProfile}}", StringComparison.OrdinalIgnoreCase)
                 .Replace("%GameFilterTCP%", "{{GameFilterTCP}}", StringComparison.OrdinalIgnoreCase)
                 .Replace("%GameFilterUDP%", "{{GameFilterUDP}}", StringComparison.OrdinalIgnoreCase);
 
