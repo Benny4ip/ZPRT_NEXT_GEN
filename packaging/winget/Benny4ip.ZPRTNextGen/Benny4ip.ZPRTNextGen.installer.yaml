@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
 PackageIdentifier: Benny4ip.ZPRTNextGen
-PackageVersion: 1.2.0
+PackageVersion: 1.2.1
 Platform:
   - Windows.Desktop
 MinimumOSVersion: 10.0.19041.0
@@ -14,7 +14,7 @@ Commands:
 ReleaseDate: 2026-12-13
 Installers:
   - Architecture: x64
-    InstallerUrl: https://github.com/Benny4ip/ZPRT_NEXT_GEN/releases/download/v1.2.0/ZPRT_NEXT_GEN-v1.2.0-portable-win-x64.exe
-    InstallerSha256: 89D0FA9F91513AEB5974EF29C2834C66AD5B4DED7AD92E81E9FDAFA9729A1AC7
+    InstallerUrl: https://github.com/Benny4ip/ZPRT_NEXT_GEN/releases/download/v1.2.1/ZPRT_NEXT_GEN-v1.2.1-portable-win-x64.exe
+    InstallerSha256: 5173C3752570EEFC3D62B3BE5BB6D771336740CEF73299DD8448DD4CABBEEE71
 ManifestType: installer
 ManifestVersion: 1.6.0
