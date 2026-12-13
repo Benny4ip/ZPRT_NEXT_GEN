@@ -21,9 +21,9 @@ namespace ZprtNextGen.App.Controls;
 public partial class ConnectionOrb : UserControl
 {
     private static readonly Color Red = Color.FromRgb(0xE0, 0x1B, 0x2E);
-    private static readonly Color Amber = Color.FromRgb(0xF5, 0xA5, 0x24);
-    private static readonly Color Green = Color.FromRgb(0x22, 0xC5, 0x5E);
-    private static readonly Color Grey = Color.FromRgb(0x8A, 0x8A, 0x8A);
+    private static readonly Color ProgressGreen = Color.FromRgb(0x39, 0xFF, 0x88);
+    private static readonly Color Green = Color.FromRgb(0x00, 0xE6, 0x5A);
+    private static readonly Color Grey = Color.FromRgb(0x6B, 0x9A, 0x7A);
 
     private const double ArcRadius = 148;
 
@@ -138,7 +138,7 @@ public partial class ConnectionOrb : UserControl
         var accent = State switch
         {
             ConnectionState.Connected => Green,
-            ConnectionState.Selecting or ConnectionState.Connecting or ConnectionState.Stopping => Amber,
+            ConnectionState.Selecting or ConnectionState.Connecting => ProgressGreen,
             ConnectionState.Error => Red,
             _ => Red,
         };
@@ -158,7 +158,7 @@ public partial class ConnectionOrb : UserControl
             if (disc.Fill is RadialGradientBrush gradient)
             {
                 gradient.GradientStops[0].Color = Blend(accentColor, 0.22);
-                gradient.GradientStops[1].Color = Color.FromRgb(0x14, 0x14, 0x14);
+                gradient.GradientStops[1].Color = Color.FromRgb(0x0A, 0x16, 0x10);
             }
         }
 
@@ -241,7 +241,7 @@ public partial class ConnectionOrb : UserControl
 
     private static Color Blend(Color accent, double alpha)
     {
-        var background = Color.FromRgb(0x14, 0x14, 0x14);
+        var background = Color.FromRgb(0x0A, 0x16, 0x10);
         return Color.FromRgb(
             (byte)(background.R + (accent.R - background.R) * alpha),
             (byte)(background.G + (accent.G - background.G) * alpha),

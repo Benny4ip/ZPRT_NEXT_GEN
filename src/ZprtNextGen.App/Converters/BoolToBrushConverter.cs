@@ -13,7 +13,7 @@ public class BoolToBrushConverter : IValueConverter
     /// <inheritdoc/>
     public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
     {
-        var color = value is true ? System.Windows.Media.Color.FromRgb(0x22, 0xC5, 0x5E) : System.Windows.Media.Color.FromRgb(0xE0, 0x1B, 0x2E);
+        var color = value is true ? System.Windows.Media.Color.FromRgb(0x00, 0xE6, 0x5A) : System.Windows.Media.Color.FromRgb(0xE0, 0x1B, 0x2E);
         return new SolidColorBrush(color);
     }
 

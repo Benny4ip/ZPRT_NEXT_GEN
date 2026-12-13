@@ -125,7 +125,7 @@
     </UserControl.Resources>
 
     <Viewbox Stretch="Uniform">
-        <!-- Фон прозрачный: цвет окна #0A0A0A виден насквозь. -->
+        <!-- Фон прозрачный: цвет окна Brush.Background виден насквозь. -->
         <Canvas Width="280" Height="280" Background="{x:Null}">
 
             <Canvas x:Name="BreathRoot">
@@ -137,7 +137,7 @@
                     </TransformGroup>
                 </Canvas.RenderTransform>
 
-                <!-- Мягкое красное свечение под линией. -->
+                <!-- Мягкое свечение под линией (красное в stopped, зелёное при подключении — задаётся кодом). -->
                 <Ellipse x:Name="Glow" Width="208" Height="208" Canvas.Left="36" Canvas.Top="36"
                          Opacity="0.14" IsHitTestVisible="False">
                     <Ellipse.Fill>
@@ -150,9 +150,9 @@
 
                 <!-- Две тонкие окружности вместо ромба. -->
                 <Ellipse Width="192" Height="192" Canvas.Left="44" Canvas.Top="44"
-                         Stroke="#242424" StrokeThickness="1" Fill="Transparent" />
+                         Stroke="{StaticResource Brush.Border}" StrokeThickness="1" Fill="Transparent" />
                 <Ellipse Width="140" Height="140" Canvas.Left="70" Canvas.Top="70"
-                         Stroke="#1D1D1D" StrokeThickness="1" Fill="Transparent" />
+                         Stroke="{StaticResource Brush.Border}" StrokeThickness="1" Fill="Transparent" Opacity="0.65" />
 
                 <!-- Золотая обводка-кольцо (полоса прогресса вокруг пульса). -->
                 <Path x:Name="ProgressArc"
@@ -163,7 +163,7 @@
 
                 <!-- Свечение и чёткий контур линии сигнала. -->
                 <Path Data="{StaticResource PulseGeometry}"
-                      Stroke="#FF3B4E" StrokeThickness="9"
+                      Stroke="{StaticResource Brush.AccentGlow}" StrokeThickness="9"
                       StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
                       Opacity="0" x:Name="PulseGlow" IsHitTestVisible="False">
                     <Path.Effect>
@@ -171,7 +171,7 @@
                     </Path.Effect>
                 </Path>
                 <Path Data="{StaticResource PulseGeometry}"
-                      Stroke="#FF3B4E" StrokeThickness="3"
+                      Stroke="{StaticResource Brush.Accent}" StrokeThickness="3"
                       StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
                       Opacity="0.5" x:Name="PulseLine" />
 

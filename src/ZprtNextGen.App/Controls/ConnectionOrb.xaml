@@ -24,8 +24,8 @@
     </Ellipse>
 
     <!-- Индикатор прогресса: кольцо вокруг орба. -->
-    <Ellipse Width="296" Height="296" Stroke="#222222" StrokeThickness="3" />
-    <Path x:Name="ProgressArc" Stroke="#F5A524" StrokeThickness="6"
+    <Ellipse Width="296" Height="296" Stroke="{StaticResource Brush.Border}" StrokeThickness="3" />
+    <Path x:Name="ProgressArc" Stroke="{StaticResource Brush.AccentGlow}" StrokeThickness="6"
           StrokeStartLineCap="Round" StrokeEndLineCap="Round"
           Visibility="Collapsed" />
 
@@ -46,8 +46,8 @@
             <Ellipse x:Name="Disc" Width="250" Height="250" StrokeThickness="2">
               <Ellipse.Fill>
                 <RadialGradientBrush>
-                  <GradientStop x:Name="DiscInner" Color="#2A0F12" Offset="0" />
-                  <GradientStop x:Name="DiscOuter" Color="#141414" Offset="1" />
+                  <GradientStop x:Name="DiscInner" Color="#1A0F14" Offset="0" />
+                  <GradientStop x:Name="DiscOuter" Color="#0A1610" Offset="1" />
                 </RadialGradientBrush>
               </Ellipse.Fill>
             </Ellipse>
@@ -55,7 +55,7 @@
             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="20">
               <Path x:Name="Check"
                     Data="M 0,12 L 11,23 L 34,0"
-                    Stroke="#22C55E" StrokeThickness="6"
+                    Stroke="{StaticResource Brush.Accent}" StrokeThickness="6"
                     StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
                     Width="34" Height="23" Stretch="Uniform"
                     HorizontalAlignment="Center" Margin="0,0,0,10"
@@ -69,7 +69,7 @@
               <TextBlock x:Name="MainLabel"
                          Text="{Binding MainText, ElementName=Root}"
                          FontSize="21" FontWeight="SemiBold"
-                         Foreground="#EDEDED"
+                         Foreground="{StaticResource Brush.Text}"
                          TextAlignment="Center" TextWrapping="Wrap"
                          HorizontalAlignment="Center" />
             </StackPanel>

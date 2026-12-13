@@ -23,7 +23,7 @@
                        Foreground="{StaticResource Brush.TextMuted}" FontSize="13"
                        Margin="0,0,0,10" TextWrapping="Wrap" />
             <ProgressBar x:Name="ProgressBar" Height="8" IsIndeterminate="True"
-                         Foreground="{StaticResource Brush.Enlightenment}" />
+                         Style="{StaticResource MatrixProgressBar}" />
         </StackPanel>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom">

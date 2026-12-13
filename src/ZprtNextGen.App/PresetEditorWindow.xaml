@@ -61,7 +61,7 @@
     <StackPanel Grid.Row="3" Margin="0,12,0,0">
       <TextBlock Text="Подсказка: используй {{GameFilterTCP}} и {{GameFilterUDP}} — приложение подставит нужные порты игрового профиля."
                  Foreground="{StaticResource Brush.TextMuted}" FontSize="12" TextWrapping="Wrap" />
-      <TextBlock x:Name="ErrorText" Foreground="#FF6B6B" FontSize="12"
+      <TextBlock x:Name="ErrorText" Foreground="{StaticResource Brush.DangerText}" FontSize="12"
                  TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed" />
     </StackPanel>
 

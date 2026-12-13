@@ -16,7 +16,8 @@
                  Foreground="{StaticResource Brush.Text}" />
       <TextBlock Text="Готовим движок…" Margin="0,8,0,0"
                  Foreground="{StaticResource Brush.TextMuted}" />
-      <ProgressBar IsIndeterminate="True" Height="4" Margin="0,18,0,0" />
+      <ProgressBar IsIndeterminate="True" Height="4" Margin="0,18,0,0"
+                   Style="{StaticResource MatrixProgressBar}" />
     </StackPanel>
   </Border>
 </Window>

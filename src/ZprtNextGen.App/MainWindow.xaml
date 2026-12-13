@@ -19,8 +19,8 @@
 
     <!-- Донат: outline-кнопка с золотым акцентом. -->
     <Style x:Key="DonateButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
-      <Setter Property="Foreground" Value="#F5C75C" />
-      <Setter Property="BorderBrush" Value="#6B5320" />
+      <Setter Property="Foreground" Value="{StaticResource Brush.Enlightenment}" />
+      <Setter Property="BorderBrush" Value="{StaticResource Brush.EnlightenmentBorder}" />
       <Setter Property="Padding" Value="14,8" />
       <Setter Property="FontSize" Value="13" />
     </Style>
@@ -33,7 +33,14 @@
     </Style>
   </Window.Resources>
 
-  <Grid Margin="24,18,24,18">
+  <Grid>
+    <clr:MatrixRainBackground
+        HorizontalAlignment="Stretch"
+        VerticalAlignment="Stretch"
+        IsHitTestVisible="False"
+        ReduceMotion="{Binding ReduceMotion}" />
+
+    <Grid Margin="24,18,24,18">
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto" />
       <RowDefinition Height="*" />
@@ -59,7 +66,7 @@
               AutomationProperties.Name="Поддержи проект денежкой">
         <StackPanel Orientation="Horizontal">
           <Path Data="M 8,14 C 2,9 0,6 0,4 A 4,4 0 0 1 8,2 A 4,4 0 0 1 16,4 C 16,6 14,9 8,14 Z"
-                Fill="#F5C75C" Width="16" Height="14" Stretch="Uniform"
+                Fill="{StaticResource Brush.Enlightenment}" Width="16" Height="14" Stretch="Uniform"
                 Margin="0,0,8,0" VerticalAlignment="Center" />
           <TextBlock Text="Поддержи проект денежкой" VerticalAlignment="Center" />
         </StackPanel>
@@ -71,12 +78,12 @@
 
       <!-- Плашка первого подбора / восстановления профиля. -->
       <Border x:Name="SelectionBanner"
-              Background="#1A1A1A" BorderBrush="#3A2A12" BorderThickness="1"
+              Background="{StaticResource Brush.Surface}" BorderBrush="{StaticResource Brush.EnlightenmentBannerBorder}" BorderThickness="1"
               CornerRadius="12" Padding="18,12" Margin="0,0,0,14" MaxWidth="520"
               Visibility="{Binding IsBannerVisible, Converter={StaticResource BoolToVisibilityConverter}}">
         <StackPanel>
           <TextBlock Text="{Binding BannerTitle}" FontWeight="SemiBold" FontSize="14"
-                     Foreground="#F5C75C" TextAlignment="Center" TextWrapping="Wrap" />
+                     Foreground="{StaticResource Brush.Enlightenment}" TextAlignment="Center" TextWrapping="Wrap" />
           <TextBlock Text="{Binding BannerText}" FontSize="12" Foreground="{StaticResource Brush.TextMuted}"
                      TextAlignment="Center" TextWrapping="Wrap" Margin="0,4,0,0" />
         </StackPanel>
@@ -177,6 +184,7 @@
                      Foreground="{StaticResource Brush.TextMuted}" />
         </StackPanel>
       </Button>
+    </Grid>
     </Grid>
   </Grid>
 </Window>

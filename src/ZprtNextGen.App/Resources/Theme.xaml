@@ -2,12 +2,14 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
   <!-- Дополнительные кисти тёмной темы. Базовая палитра подключается из Brand.xaml. -->
-  <SolidColorBrush x:Key="Brush.Border" Color="#2A2A2A" />
+  <SolidColorBrush x:Key="Brush.Border" Color="#1B3D2A" />
   <SolidColorBrush x:Key="Brush.DotGreen" Color="#22C55E" />
   <SolidColorBrush x:Key="Brush.DotRed" Color="#E01B2E" />
-  <SolidColorBrush x:Key="Brush.InputBackground" Color="#0A0A0A" />
-  <SolidColorBrush x:Key="Brush.ScrollbarThumb" Color="#3A3A3A" />
-  <SolidColorBrush x:Key="Brush.ScrollbarThumbHover" Color="#4A4A4A" />
+  <SolidColorBrush x:Key="Brush.InputBackground" Color="#05100A" />
+  <SolidColorBrush x:Key="Brush.ScrollbarThumb" Color="#1B3D2A" />
+  <SolidColorBrush x:Key="Brush.ScrollbarThumbHover" Color="#2A5C3D" />
+  <SolidColorBrush x:Key="Brush.DangerText" Color="#FF6B6B" />
+  <SolidColorBrush x:Key="Brush.DangerBorder" Color="#6B2020" />
 
   <!-- Окно: тёмный фон, текст, шрифт и размер по умолчанию. -->
   <Style x:Key="DarkWindow" TargetType="Window">
@@ -17,11 +19,10 @@
     <Setter Property="FontSize" Value="14" />
   </Style>
 
-  <!-- Кнопка основного действия: фон акцента #E01B2E, белый текст, скругление 10, padding 20×10,
-       наведение #FF3B4E. -->
+  <!-- Кнопка основного действия: матричный зелёный акцент, тёмный текст для контраста. -->
   <Style x:Key="PrimaryButton" TargetType="Button">
     <Setter Property="Background" Value="{StaticResource Brush.Accent}" />
-    <Setter Property="Foreground" Value="{StaticResource Brush.Text}" />
+    <Setter Property="Foreground" Value="{StaticResource Brush.OnAccent}" />
     <Setter Property="BorderThickness" Value="0" />
     <Setter Property="Padding" Value="20,10" />
     <Setter Property="Cursor" Value="Hand" />
@@ -103,7 +104,7 @@
           <Grid Background="Transparent">
             <Border x:Name="Track" Width="44" Height="24" CornerRadius="12">
               <Border.Background>
-                <SolidColorBrush x:Name="TrackColor" Color="#2A2A2A" />
+                <SolidColorBrush x:Name="TrackColor" Color="#1B3D2A" />
               </Border.Background>
             </Border>
             <Ellipse x:Name="Thumb" Width="20" Height="20" Fill="White"
@@ -119,7 +120,7 @@
                 <BeginStoryboard>
                   <Storyboard>
                     <DoubleAnimation Storyboard.TargetName="ThumbTransform" Storyboard.TargetProperty="X" To="22" Duration="0:0:0.2" />
-                    <ColorAnimation Storyboard.TargetName="TrackColor" Storyboard.TargetProperty="Color" To="#E01B2E" Duration="0:0:0.2" />
+                    <ColorAnimation Storyboard.TargetName="TrackColor" Storyboard.TargetProperty="Color" To="#00E65A" Duration="0:0:0.2" />
                   </Storyboard>
                 </BeginStoryboard>
               </Trigger.EnterActions>
@@ -127,7 +128,7 @@
                 <BeginStoryboard>
                   <Storyboard>
                     <DoubleAnimation Storyboard.TargetName="ThumbTransform" Storyboard.TargetProperty="X" To="2" Duration="0:0:0.2" />
-                    <ColorAnimation Storyboard.TargetName="TrackColor" Storyboard.TargetProperty="Color" To="#2A2A2A" Duration="0:0:0.2" />
+                    <ColorAnimation Storyboard.TargetName="TrackColor" Storyboard.TargetProperty="Color" To="#1B3D2A" Duration="0:0:0.2" />
                   </Storyboard>
                 </BeginStoryboard>
               </Trigger.ExitActions>
@@ -138,11 +139,21 @@
     </Setter>
   </Style>
 
-  <!-- Карта: рамка, поверхность, скругление 12, padding 16. -->
+  <!-- Карта: поверхность, тонкая матричная рамка, скругление 12, padding 16. -->
   <Style x:Key="Card" TargetType="Border">
     <Setter Property="Background" Value="{StaticResource Brush.Surface}" />
+    <Setter Property="BorderBrush" Value="{StaticResource Brush.Border}" />
+    <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="12" />
     <Setter Property="Padding" Value="16" />
+  </Style>
+
+  <!-- Индикатор загрузки в стиле Matrix. -->
+  <Style x:Key="MatrixProgressBar" TargetType="ProgressBar">
+    <Setter Property="Background" Value="{StaticResource Brush.InputBackground}" />
+    <Setter Property="Foreground" Value="{StaticResource Brush.Accent}" />
+    <Setter Property="BorderBrush" Value="{StaticResource Brush.Border}" />
+    <Setter Property="BorderThickness" Value="1" />
   </Style>
 
   <!-- Статус-пилл: рамка с точкой и текстом. -->
@@ -343,7 +354,7 @@
           <ControlTemplate.Triggers>
             <Trigger Property="IsSelected" Value="True">
               <Setter TargetName="Border" Property="Background" Value="{StaticResource Brush.Accent}" />
-              <Setter Property="Foreground" Value="{StaticResource Brush.Text}" />
+              <Setter Property="Foreground" Value="{StaticResource Brush.OnAccent}" />
             </Trigger>
             <Trigger Property="IsMouseOver" Value="True">
               <Setter TargetName="Border" Property="Background" Value="{StaticResource Brush.Surface}" />
