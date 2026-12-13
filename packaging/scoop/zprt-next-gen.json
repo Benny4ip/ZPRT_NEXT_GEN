@@ -1,5 +1,5 @@
 {
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "Русскоязычная графическая оболочка для winws / zapret (Discord, YouTube).",
   "homepage": "https://github.com/Benny4ip/ZPRT_NEXT_GEN",
   "license": "MIT",
@@ -10,8 +10,8 @@
   ],
   "architecture": {
     "64bit": {
-      "url": "https://github.com/Benny4ip/ZPRT_NEXT_GEN/releases/download/v1.1.2/ZPRT_NEXT_GEN-v1.1.2-portable-win-x64.zip",
-      "hash": "52379277678fe1848ba2d3346169c5b1a4fb6062713721ea11fb61cbc5536233"
+      "url": "https://github.com/Benny4ip/ZPRT_NEXT_GEN/releases/download/v1.2.0/ZPRT_NEXT_GEN-v1.2.0-portable-win-x64.zip",
+      "hash": "a35d6478a70424351d3d1293f1bbbf7001698f57c3f7a82dd99fb0dd4ce3d6d2"
     }
   },
   "bin": "ZprtNextGen.exe",
